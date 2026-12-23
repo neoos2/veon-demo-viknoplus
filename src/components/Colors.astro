@@ -1,0 +1,46 @@
+---
+import Photo from "./Photo.astro";
+const lams = [
+  { key: "white", name: "Білий" },
+  { key: "cream", name: "Кремовий" },
+  { key: "golden", name: "Золотий дуб" },
+  { key: "walnut", name: "Волоський горіх" },
+  { key: "cherry", name: "Чорна вишня" },
+  { key: "bog", name: "Болотний дуб" },
+  { key: "brown", name: "Коричневий" },
+  { key: "darkbrown", name: "Темно коричневий" },
+  { key: "anthracite", name: "Антрацит сірий" },
+  { key: "platinum", name: "Темна платина мет." },
+];
+const DEFAULT = "anthracite";
+---
+<section id="colors" class="colors" data-rec="MA-R002, W-R09">
+  <div class="container">
+    <div class="colors__head">
+      <h2 class="section-title">Кольори ламінації профілю</h2>
+      <p class="colors__lede">Оберіть колір, і рами всіх фото на цій сторінці стануть такими, як у вашому майбутньому вікні.</p>
+    </div>
+    <div class="colors__body">
+      <figure class="colors__sample">
+        <div class="frame"><div class="frame__seal colors__stack">
+          {lams.map((l) => l.key === "white"
+            ? <div class:list={["colors__tex colors__tex--white", l.key === DEFAULT && "is-on"]} data-tex={l.key} role="img" aria-label="Білий профіль"></div>
+            : <div class:list={["colors__tex", l.key === DEFAULT && "is-on"]} data-tex={l.key}><Photo name={`tex-${l.key}`} alt={`Текстура ламінації «${l.name}»`} sizes="(min-width: 64em) 460px, 90vw" /></div>)}
+        </div></div>
+        <figcaption class="colors__name" aria-live="polite"><span class="colors__label">Обрано:</span> <strong data-lam-name>{lams.find((l) => l.key === DEFAULT)?.name}</strong></figcaption>
+      </figure>
+      <ul class="swatches" aria-label="Кольори рами">
+        {lams.map((l) => (
+          <li>
+            <button type="button" class="swatch" data-lam={l.key} data-name={l.name} aria-pressed={l.key === DEFAULT ? "true" : "false"}>
+              {l.key === "white"
+                ? <span class="swatch__img swatch__img--white" aria-hidden="true"></span>
+                : <Photo name={`lam-${l.key}`} alt={`Кутовий зразок профілю «${l.name}»`} sizes="104px" class="swatch__img" decorative />}
+              <span class="swatch__name">{l.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

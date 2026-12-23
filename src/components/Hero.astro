@@ -1,0 +1,37 @@
+---
+import Frame from "./Frame.astro";
+import Icon from "./Icon.astro";
+import { REGIONS, EMPTY_REGIONS } from "../data/dealers";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const all = [...REGIONS, ...EMPTY_REGIONS].sort((a, b) => a.name.localeCompare(b.name, "uk"));
+const wide = [640, 960, 1440, 1920].map((w) => `${B}img/hero-wide-${w}.webp ${w}w`).join(", ");
+const tall = [432, 640, 864].map((w) => `${B}img/hero-tall-${w}.webp ${w}w`).join(", ");
+---
+<section id="hero" class="hero on-dark" data-rec="W-R02">
+  <div class="container hero__head">
+    <h1 class="hero__title">Вікна від <span class="nw">виробника —</span> з цеху в <span class="nw">Кам'янці-Подільському</span> до вашої області</h1>
+    <p class="hero__lede">Металопластикові й алюмінієві вікна, двері, фасади і терасні системи. Профіль VEKA, фурнітура Winkhaus, гарантія на вікна 12 років.</p>
+  </div>
+  <div class="container hero__window">
+    <Frame class="hero__frame">
+      <picture>
+        <source media="(max-width: 47.99em)" srcset={tall} sizes="100vw" width="864" height="1080" />
+        <img src={`${B}img/hero-wide-1920.webp`} srcset={wide} sizes="(min-width: 80em) 1280px, 100vw" width="1920" height="760" alt="Працівник ВікноПлюс у фірмовій футболці відчиняє розсувну систему в шоурумі в Києві" fetchpriority="high" decoding="async" />
+      </picture>
+    </Frame>
+    <div class="sill">
+      <div class="sill__field">
+        <label for="hero-region">Ваша область</label>
+        <select id="hero-region" class="field" data-region-select>
+          <option value="">Оберіть область</option>
+          {all.map((r) => <option value={r.key}>{r.name}</option>)}
+        </select>
+      </div>
+      <a class="btn btn--action sill__cta" href="#dealers" data-find>Знайти представника</a>
+      <p class="sill__tel">
+        <a href="tel:+380800331789"><Icon name="phone" />0800-331-789</a>
+        <span>гаряча лінія, безкоштовно</span>
+      </p>
+    </div>
+  </div>
+</section>

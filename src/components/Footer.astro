@@ -1,0 +1,19 @@
+---
+import FutureLink from "./FutureLink.astro";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const NOTE = "Розділ у розробці";
+const future = ["Каталог продукції", "Сторінки моделей", "Усі представники", "Про виробництво", "Наші роботи", "Франчайзинг", "Новини"];
+---
+<footer class="site-footer" data-rec="SM-R011, W-R23">
+  <div class="container site-footer__row">
+    <a class="site-footer__logo" href="#top" aria-label="ВікноПлюс, на початок сторінки">
+      <img src={B + "img/logo-240.webp"} width="240" height="62" alt="ВікноПлюс" />
+    </a>
+    <nav class="site-footer__nav" aria-label="Сторінки сайту">
+      <ul>
+        {future.map((f) => <li><FutureLink note={NOTE}>{f}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <p class="site-footer__copy">© ТМ «ВікноПлюс». Профіль VEKA, фурнітура Winkhaus.</p>
+  </div>
+</footer>

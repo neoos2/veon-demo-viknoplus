@@ -1,0 +1,59 @@
+---
+import Frame from "./Frame.astro";
+import Photo from "./Photo.astro";
+import Tel from "./Tel.astro";
+import { DEALERS, REGIONS, EMPTY_REGIONS, count } from "../data/dealers";
+const regionName = (k: string) => REGIONS.find((r) => r.key === k)?.name ?? "";
+const allNames = Object.fromEntries([...REGIONS, ...EMPTY_REGIONS].map((r) => [r.key, r.name]));
+---
+<section id="dealers" class="dealers" data-rec="GA-R007, MA-R002, W-R05" data-dealers data-names={JSON.stringify(allNames)}>
+  <div class="container">
+    <div class="dealers__head">
+      <h2 class="section-title">Ціну і замір — у представника вашої області</h2>
+      <p class="dealers__lede">Ціни за готовий виріб на сайті немає: її рахують за вашими розмірами. Оберіть область, щоб побачити адреси й телефони офіційних представників.</p>
+    </div>
+    <div class="dealers__body">
+      <div class="dealers__filter">
+        <label class="dealers__select-label" for="dealer-region">Область</label>
+        <select id="dealer-region" class="field dealers__select" data-region-select>
+          <option value="all">Усі області</option>
+          {REGIONS.map((r) => <option value={r.key}>{r.name}</option>)}
+          <optgroup label="Інші області">
+            {EMPTY_REGIONS.map((r) => <option value={r.key}>{r.name}</option>)}
+          </optgroup>
+        </select>
+        <ul class="regions" aria-label="Області з представниками">
+          <li><button type="button" class="region" data-region="all" aria-pressed="false">Усі області</button></li>
+          {REGIONS.map((r) => (
+            <li><button type="button" class="region" data-region={r.key} data-v={String(count(r.key))} aria-pressed="false" aria-label={`${r.name}, адрес: ${count(r.key)}`}>{r.name}</button></li>
+          ))}
+        </ul>
+      </div>
+      <div class="dealers__results">
+        <p class="dealers__status" role="status" data-status>Усі офіційні представники і центральний офіс</p>
+        <ul class="dealer-list" data-list>
+          {DEALERS.map((d) => (
+            <li class:list={["dealer", d.office && "dealer--office", !d.photo && "dealer--text"]} data-region={d.region}>
+              {d.photo && (
+                <Frame size="sm" class="dealer__frame">
+                  <Photo name={d.photo} alt={d.office ? "Вантажівка ВікноПлюс біля цеху" : `Шоурум ВікноПлюс, ${d.city}`} sizes="120px" />
+                </Frame>
+              )}
+              <div class="dealer__text">
+                <h3 class="dealer__city">{d.city}</h3>
+                <p class="dealer__address">{d.address}<span class="dealer__region">, {regionName(d.region)}</span></p>
+                {d.phone
+                  ? <Tel phone={d.phone} note={d.office ? "безкоштовно" : undefined} class="dealer__tel" />
+                  : <p class="tel dealer__tel"><span class="tel__label">Тел.:</span> <a class="tel__text" href="tel:+380800331789">номер уточнюйте на гарячій лінії</a></p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="dealers__empty" data-empty hidden>
+          <p><strong data-empty-name>У цій області</strong> представника ще немає. Гаряча лінія безкоштовно підкаже найближчий шоурум.</p>
+          <p class="tel"><span class="tel__label">Тел.:</span> <a class="tel__link" href="tel:+380800331789">0800-331-789</a> <span class="tel__note">безкоштовно</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

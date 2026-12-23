@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import Colors from "../components/Colors.astro";
+import Production from "../components/Production.astro";
+import Dealers from "../components/Dealers.astro";
+import Franchise from "../components/Franchise.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+---
+<Base
+  lang="uk"
+  title="Вікна від виробника ВікноПлюс — профіль VEKA, гарантія 12 років"
+  description="Вікна, двері, фасади й терасні системи від виробника з Кам'янця-Подільського. Профіль VEKA, фурнітура Winkhaus. Знайдіть представника у своїй області."
+>
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <Colors />
+  <Production />
+  <Dealers />
+  <Franchise />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>
+<script src="../scripts/page.ts"></script>

@@ -1,0 +1,9 @@
+---
+// Signature of the page: a photo sits in a window frame (rim in the chosen lamination colour + a graphite seal).
+interface Props { class?: string; size?: "lg" | "sm"; caption?: string; }
+const { class: cls, size = "lg", caption } = Astro.props;
+---
+<figure class:list={["frame", `frame--${size}`, cls]}>
+  <div class="frame__seal"><slot /></div>
+  {caption && <figcaption class="frame__caption">{caption}</figcaption>}
+</figure>

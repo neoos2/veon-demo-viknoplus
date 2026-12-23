@@ -1,0 +1,55 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/site.css";
+// Main face for the first screen (H1): preloaded; all @font-face rules live in tokens.css.
+import geologicaCyr from "../assets/fonts/geologica-cyrillic.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "ВікноПлюс",
+  alternateName: "ViknoPlus",
+  logo: B + "img/logo-480.webp",
+  email: "e-mail@viknoplus.ua",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Князів Коріатовичів, 21", addressLocality: "Кам'янець-Подільський", addressRegion: "Хмельницька область", postalCode: "32300", addressCountry: "UA" },
+  contactPoint: [{ "@type": "ContactPoint", telephone: "+380800331789", contactType: "customer service", areaServed: "UA", availableLanguage: "uk" }],
+  sameAs: ["https://www.instagram.com/viknoplus.ukraine/", "https://www.facebook.com/profile.php?id=61553495485866", "https://t.me/ViknoPlus"],
+};
+const site = { "@context": "https://schema.org", "@type": "WebSite", name: "ВікноПлюс", inLanguage: "uk" };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" sizes="32x32" href={B + "img/favicon-32.png"} />
+    <link rel="apple-touch-icon" href={B + "img/favicon-180.png"} />
+    <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(org)}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(site)}></script>
+    <slot name="head" />
+  </head>
+  <style is:global>
+    html, body { overflow-x: clip; }
+  </style>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main" data-rec="SE-R001, SE-R002, SE-R005, W-R18, W-R22"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

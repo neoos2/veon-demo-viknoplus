@@ -1,0 +1,11 @@
+---
+// A phone link with a visible «Тел.:» label so that numbers never run into each other.
+import { formatPhone } from "../data/dealers";
+interface Props { phone: string; label?: string; note?: string; class?: string; }
+const { phone, label = "Тел.:", note, class: cls } = Astro.props;
+---
+<p class:list={["tel", cls]}>
+  <span class="tel__label">{label}</span>
+  <a class="tel__link" href={`tel:${phone}`}>{formatPhone(phone)}</a>
+  {note && <span class="tel__note">{note}</span>}
+</p>

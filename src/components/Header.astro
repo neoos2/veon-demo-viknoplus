@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const links = [
+  { href: "#catalog", text: "Продукція" },
+  { href: "#colors", text: "Кольори" },
+  { href: "#production", text: "Виробництво" },
+  { href: "#dealers", text: "Де купити" },
+  { href: "#franchise", text: "Франчайзинг" },
+  { href: "#contacts", text: "Контакти" },
+];
+---
+<header class="site-header" data-rec="W-R03">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#top" aria-label="ВікноПлюс, на початок сторінки">
+      <img src={B + "img/logo-240.webp"} srcset={`${B}img/logo-240.webp 240w, ${B}img/logo-480.webp 480w`} sizes="150px" width="240" height="62" alt="ВікноПлюс" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+      </ul>
+    </nav>
+    <p class="site-header__tel">
+      <a href="tel:+380800331789"><Icon name="phone" />0800-331-789</a>
+      <span>безкоштовно</span>
+    </p>
+    <a class="btn btn--action site-header__cta" href="#dealers" data-find>Знайти представника</a>
+    <details class="menu">
+      <summary class="btn btn--line menu__toggle"><span class="menu__open">Меню</span><span class="menu__close">Закрити</span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Меню">
+          <ul class="menu__list">
+            {links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+          </ul>
+        </nav>
+        <p class="menu__tel">
+          <a href="tel:+380800331789"><Icon name="phone" />0800-331-789</a>
+          <span>гаряча лінія, безкоштовно</span>
+        </p>
+      </div>
+    </details>
+  </div>
+</header>

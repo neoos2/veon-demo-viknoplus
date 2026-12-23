@@ -1,0 +1,75 @@
+---
+import Frame from "./Frame.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+const NOTE = "Розділ у розробці";
+type Group = { key: string; name: string; photos: { name: string; alt: string }[]; lists: { title: string; items: string[] }[] };
+const groups: Group[] = [
+  { key: "windows", name: "Вікна", photos: [
+      { name: "win-forest", alt: "Панорамне вікно ВікноПлюс з видом на ліс" },
+      { name: "win-snow", alt: "Вікно в коричневій ламінації взимку" }],
+    lists: [
+      { title: "Вікна ПВХ", items: ["Protec", "Standart", "Lux", "Revolution", "Artline"] },
+      { title: "Алюмінієві вікна", items: ["MB-45", "MB-70", "MB-86", "MB-104", "MB-59S"] }] },
+  { key: "doors", name: "Двері", photos: [{ name: "doors", alt: "Вхідні алюмінієві двері ВікноПлюс" }],
+    lists: [
+      { title: "Двері ПВХ", items: ["DV-T105 WHS", "AD-105", "AD-114", "AD-120", "AD-125"] },
+      { title: "Алюмінієві двері", items: ["MB-70", "MB-86", "MB-104"] }] },
+  { key: "facades", name: "Фасади і зимові сади", photos: [{ name: "garden", alt: "Скляний зимовий сад з алюмінієвих систем" }],
+    lists: [
+      { title: "Фасади", items: ["MB-TT50"] },
+      { title: "Зимовий сад", items: ["MB-WG60"] }] },
+  { key: "terrace", name: "Терасні системи", photos: [{ name: "terrace", alt: "Розсувна терасна система, відчинена в сад" }],
+    lists: [
+      { title: "Розсувні PSK", items: ["Ухильно-розсувні", "Паралельно-розсувні"] },
+      { title: "Підйомно-розсувні HS", items: ["Vekaslide 82"] }] },
+  { key: "gates", name: "Ворота і ролети", photos: [],
+    lists: [
+      { title: "Ворота", items: ["Trend", "Classic", "ProPlus", "ProTrend", "AluPro", "AluTherm", "AluTrend", "ADS400"] },
+      { title: "Типи воріт", items: ["Відкатні", "Розпашні", "Хвіртка"] },
+      { title: "Ролети", items: ["Ролети на вікна"] }] },
+  { key: "extra", name: "Додатково", photos: [{ name: "profile", alt: "Деталь віконного профілю на чорному тлі" }],
+    lists: [
+      { title: "Фурнітура Winkhaus", items: ["activPilot", "autoLock AV3", "blueMatic EAV3", "blueCompact"] },
+      { title: "Також", items: ["Склопакети", "Шпроси", "Москітні сітки", "Декоровані панелі", "Ручки"] }] },
+];
+---
+<section id="catalog" class="catalog" data-rec="W-R07">
+  <div class="container">
+    <h2 class="section-title">Продукція ВікноПлюс</h2>
+    <div class="catalog__body" data-tabs>
+      <div class="catalog__tabs" role="tablist" aria-label="Групи продукції" aria-orientation="vertical">
+        {groups.map((g, i) => (
+          <button type="button" role="tab" class="catalog__tab" id={`tab-${g.key}`} aria-controls={`panel-${g.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{g.name}</button>
+        ))}
+      </div>
+      <div class="catalog__panels">
+        {groups.map((g, i) => (
+          <div class:list={["catalog__panel", !g.photos.length && "catalog__panel--type", g.photos.length > 1 && "catalog__panel--pair"]} role="tabpanel" id={`panel-${g.key}`} aria-labelledby={`tab-${g.key}`} data-first={i === 0 ? "" : undefined} tabindex="0">
+            {g.photos.length > 0 && (
+              <div class="catalog__media">
+                {g.photos.map((p) => (
+                  <Frame class="catalog__frame">
+                    <Photo name={p.name} alt={p.alt} sizes={g.photos.length > 1 ? "(min-width: 64em) 340px, 45vw" : "(min-width: 64em) 760px, 100vw"} />
+                  </Frame>
+                ))}
+              </div>
+            )}
+            <div class="catalog__info">
+              <h3 class="catalog__name">{g.name}</h3>
+              {g.lists.map((l) => (
+                <div class="catalog__list">
+                  <p class="catalog__list-title">{l.title}</p>
+                  <ul class="models">
+                    {l.items.map((m) => <li><FutureLink note={NOTE} class="model">{m}</FutureLink></li>)}
+                  </ul>
+                </div>
+              ))}
+              <p class="catalog__price">Ціну за вашими розмірами розраховує представник вашої області. <a href="#dealers" data-find>Знайти представника</a></p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
